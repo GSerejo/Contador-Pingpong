@@ -2,11 +2,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Função para buscar jogadores do banco de dados
     async function fetchPlayers() {
         try {
-            const response = await fetch('/get-players'); // Rota a ser implementada no servidor para buscar os jogadores
-            if (!response.ok) {
-                throw new Error('Não foi possível obter a lista de jogadores');
-            }
-            return response.json();
+            return Storage.getAtletas(); // Atletas salvos no navegador
         } catch (error) {
             console.error('Erro ao buscar jogadores:', error.message);
             return [];
@@ -216,30 +212,17 @@ document.getElementById('country-right').addEventListener('input', function() {
                 equipe1: equipe1Pontuacao,
                 equipe2: equipe2Pontuacao
             },
-            mode: mode,
-            winner: winner
+            modo: mode.replace('selecionado:', '').trim(),
+            vencedor: winner
         };
 
         try {
-            // Enviar os dados da partida para o servidor
-            const response = await fetch('/submit-game-data', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(data)
-            });
-
-            if (!response.ok) {
-                throw new Error('Erro ao enviar os dados da partida');
-            }
-
-            console.log('Dados da partida enviados com sucesso');
-
-            // Aqui você pode adicionar lógica para mostrar mensagem de sucesso, reiniciar campos, etc.
-
+            // Salvar os dados da partida no navegador (localStorage)
+            Storage.addPartida(data);
+            alert('Partida salva com sucesso!');
         } catch (error) {
-            console.error('Erro ao enviar os dados da partida:', error.message);
+            console.error('Erro ao salvar os dados da partida:', error.message);
+            alert('Erro ao salvar a partida.');
         }
     }
 

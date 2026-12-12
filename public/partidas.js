@@ -3,13 +3,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     async function fetchPartidas() {
         try {
-            const response = await fetch('/partidas');
-            if (!response.ok) {
-                throw new Error('Erro ao buscar as partidas');
-            }
-            const partidas = await response.json();
-            console.log('Partidas recebidas:', partidas); // Verifique no console do navegador se as partidas estão sendo recebidas
-            return partidas;
+            return Storage.getPartidas(); // Partidas salvas no navegador
         } catch (error) {
             console.error('Erro:', error);
             return [];
@@ -19,6 +13,11 @@ document.addEventListener('DOMContentLoaded', function() {
     async function displayPartidas() {
         const partidas = await fetchPartidas();
         partidasContainer.innerHTML = ''; // Limpar o conteúdo anterior
+
+        if (partidas.length === 0) {
+            partidasContainer.innerHTML = '<p>Nenhuma partida registrada ainda.</p>';
+            return;
+        }
 
         partidas.forEach(partida => {
             const partidaElement = document.createElement('div');
