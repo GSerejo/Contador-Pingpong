@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
           const username = usernameInput.value;
           const password = passwordInput.value;
 
-          if (username === 'juiz' && password === '123') {
+          if (username === 'teste' && password === 'teste') {
               alert('Login bem-sucedido!');
               window.location.href = 'cadastro.html'; 
           } else {
